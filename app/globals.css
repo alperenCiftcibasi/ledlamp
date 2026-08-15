@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   LedLamp tema tokenlari — tum degerler markanın logosundan turetildi:
+   gri wordmark #4D4D4F, mavi slogan #1973B8, LED isinlarindaki 6 spektrum rengi.
+--------------------------------------------------------------------------- */
+@theme {
+  /* Kurumsal mavi (primary) — logo slogan rengi 600 tonuna oturur */
+  --color-brand-50: #eff7fd;
+  --color-brand-100: #daedfa;
+  --color-brand-200: #bde0f6;
+  --color-brand-300: #8fccf0;
+  --color-brand-400: #5ab0e6;
+  --color-brand-500: #3494d8;
+  --color-brand-600: #1973b8;
+  --color-brand-700: #175e97;
+  --color-brand-800: #18507d;
+  --color-brand-900: #194468;
+  --color-brand-950: #112b45;
+
+  /* Notr gri — 700 logo wordmark grisi, 950 logo koyusu */
+  --color-ink-50: #f7f7f8;
+  --color-ink-100: #ededee;
+  --color-ink-200: #d9d9db;
+  --color-ink-300: #b9b9bd;
+  --color-ink-400: #929296;
+  --color-ink-500: #74747a;
+  --color-ink-600: #5d5d61;
+  --color-ink-700: #4d4d4f;
+  --color-ink-800: #3a3a3c;
+  --color-ink-900: #2c2c2e;
+  --color-ink-950: #231f20;
+
+  /* LED spektrumu — logodaki isin sirasi (kirmizidan maviye) */
+  --color-spectrum-red: #eb4339;
+  --color-spectrum-orange: #f5952a;
+  --color-spectrum-yellow: #f7eb3d;
+  --color-spectrum-lime: #8ac342;
+  --color-spectrum-green: #109549;
+  --color-spectrum-teal: #22a9a0;
+  --color-spectrum-blue: #1973b8;
+
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-reveal: reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-flicker: flicker 4s ease-in-out infinite;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.72;
+  }
+  52% {
+    opacity: 0.95;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Temel katman
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink-700);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-950);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-600);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Koyu bolumlerde odak halkasi zeminde kaybolmasin */
+  .on-dark :focus-visible {
+    outline-color: var(--color-brand-300);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Ozel yardimcilar
+--------------------------------------------------------------------------- */
+
+/* Isikli tabela parlamasi — koyu bolumlerde harf/kenar aydinlatmasini taklit eder */
+@utility glow-sm {
+  box-shadow:
+    0 0 12px -2px color-mix(in srgb, var(--color-brand-400) 55%, transparent),
+    0 0 32px -8px color-mix(in srgb, var(--color-brand-500) 45%, transparent);
+}
+
+@utility glow-md {
+  box-shadow:
+    0 0 24px -4px color-mix(in srgb, var(--color-brand-400) 60%, transparent),
+    0 0 64px -12px color-mix(in srgb, var(--color-brand-500) 50%, transparent);
+}
+
+@utility text-glow {
+  text-shadow:
+    0 0 8px color-mix(in srgb, currentColor 70%, transparent),
+    0 0 28px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* Logodaki isin sirasiyla spektrum seridi — bolum ayraci ve kart ust cizgisi */
+@utility spectrum-bar {
+  background-image: linear-gradient(
+    to right,
+    var(--color-spectrum-red),
+    var(--color-spectrum-orange),
+    var(--color-spectrum-yellow),
+    var(--color-spectrum-lime),
+    var(--color-spectrum-green),
+    var(--color-spectrum-teal),
+    var(--color-spectrum-blue)
+  );
+}
+
+/* Koyu bolumlerde ince izgara dokusu — bos alani doldurur, foto ihtiyacini azaltir */
+@utility grid-texture {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-white) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-white) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Girise kadar gizli, gorunur olunca yukari suzulur (Reveal bileseni ile) */
+@utility reveal {
+  opacity: 0;
+}
+
+@utility reveal-visible {
+  animation: var(--animate-reveal);
+}
