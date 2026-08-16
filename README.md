@@ -69,17 +69,32 @@ python scripts/export-logo.py "C:/Users/csp/Downloads/lop lamp logo1.pdf"
 3. **`lib/content.ts`** — `milestones` içindeki yıllar temsilidir.
 4. **`components/home/Sectors.tsx`** — gerçek müşteri logoları paylaşıldığında sektör şeridi
    logo şeridine dönüştürülebilir.
+5. **`lib/fiyat-katsayilari.ts`** — fiyat hesaplayıcının bütün katsayıları **temsilî değerler**.
+   `FIYAT_YAYINDA = false` olduğu sürece hesaplayıcı rakam göstermez, "fiyat aralığı çok yakında"
+   yazar. Gerçek maliyetler girilip dosyadaki örnek hesap doğrulandıktan sonra bayrak `true`
+   yapılmalı. Fiyata dair başka hiçbir dosyada rakam yoktur.
 
-## Faz 2 (bu sürümde yok)
+## Faz 2 (tamamlandı)
 
-- **"Tasarla & Fiyat Al" konfigüratörü** — canlı önizleme + anlık fiyat
-- **Teklif formunun gerçek gönderimi** — `app/api/teklif/route.ts` şu an talebi doğrulayıp
-  sunucu konsoluna yazıyor. Eklenecekler: dosya depolama, bildirim e-postası, veritabanı kaydı,
-  hız sınırlama
-- Admin paneli, blog
+- **Teklif formunun gerçek gönderimi** — Supabase'e kayıt, imzalı URL ile doğrudan Storage'a
+  dosya yükleme, Resend ile bildirim e-postası, bal küpü + zaman kapısı + IP hash hız sınırlama.
+  Şema: `supabase/migrations/0001_teklif.sql`
+- **Admin paneli** — `/admin` altında talep listesi, detay, durum/not güncelleme, ek indirme.
+  Yetkilendirme `lib/admin-auth.ts` (her sayfa/action/route kendi kontrolünü yapar), oturum
+  tazeleme `proxy.ts`
+- **"Tasarla & Fiyat Al" konfigüratörü** — ana sayfada canlı önizleme + fiyat aralığı,
+  yapılandırmayı teklif formuna aktaran devir. Katsayılar hâlâ temsilî (yukarıdaki 5. madde)
+
+## Faz 3 (yapılmadı)
+
+- KVKK aydınlatma metni (formda onay kutusu var, veri sorumlusu/saklama/haklar bilgisi yok)
+- Galeri fotoğraflarının gerçek görsellerle değiştirilmesi ve DB'ye taşınması
+- Yetim dosya temizliği (form gönderilmeden yüklenen ekler depoda kalıyor)
+- Blog
 
 ## Notlar
 
-- Bu klasör kendi git reposu **değil**; `git rev-parse --show-toplevel` üst dizini döndürüyor.
-  Kendi geçmişi için proje kökünde `git init` çalıştırılmalı.
+- Proje artık kendi git reposu. Öncesinde ev dizinindeki (`C:\Users\csp`) repoyu miras alıyordu;
+  `next.config.ts` içindeki `turbopack.root` bu yüzden proje dizinine sabitli — kaldırılırsa
+  Turbopack yanlış kökü seçebilir.
 - `AGENTS.md` içindeki blok `next dev` tarafından otomatik yazılır, elle düzenlenmemeli.

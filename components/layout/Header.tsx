@@ -84,7 +84,7 @@ export function Header() {
           </div>
           <p className="flex items-center gap-2">
             <Clock className="size-3.5" aria-hidden="true" />
-            {site.hours[0].days}: {site.hours[0].opens} – {site.hours[0].closes}
+            {site.hours.label}
           </p>
         </Container>
       </div>
@@ -97,7 +97,7 @@ export function Header() {
         )}
       >
         <Container className="flex h-18 items-center justify-between gap-6">
-          <Logo className="h-8 sm:h-9" priority />
+          <Logo className="h-11 sm:h-13" priority />
 
           {/* Masaüstü menü */}
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Ana menü">
@@ -268,7 +268,7 @@ function MobileMenu({
 
       <div className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl">
         <div className="flex h-18 shrink-0 items-center justify-between border-b border-ink-100 px-5">
-          <Logo className="h-8" />
+          <Logo className="h-11" />
           <button
             type="button"
             onClick={onClose}

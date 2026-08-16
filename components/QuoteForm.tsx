@@ -41,7 +41,17 @@ type HataYaniti = {
   issues?: { fieldErrors?: Record<string, string[] | undefined> };
 };
 
-export function QuoteForm({ defaultService }: { defaultService?: string }) {
+/**
+ * Formun ön dolacak alanları.
+ *
+ * Fiyat hesaplayıcıdan gelen ziyaretçide hizmet, ölçü ve proje açıklaması
+ * hazır gelir (bkz. lib/fiyat.ts → teklifOnDoldur).
+ */
+export type QuoteFormBaslangic = Partial<
+  Pick<QuoteInput, "service" | "dimensions" | "message">
+>;
+
+export function QuoteForm({ baslangic }: { baslangic?: QuoteFormBaslangic }) {
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -53,7 +63,10 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
   // Bal küpü: botlar gizli alanı doldurur, insanlar göremez.
   const honeypot = useRef<HTMLInputElement>(null);
   // Formun ne kadar sürede doldurulduğu — 3 sn'nin altı bot sayılır.
-  const acilisZamani = useRef(Date.now());
+  // useRef(Date.now()) DEĞİL: Date.now() render sırasında çağrılan saf olmayan
+  // bir fonksiyon, React Compiler bunu hata sayıyor. Tembel state başlatıcısı
+  // yalnızca ilk render'da bir kez çalışır.
+  const [acilisZamani, setAcilisZamani] = useState(() => Date.now());
 
   const {
     register,
@@ -63,7 +76,9 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
     formState: { errors },
   } = useForm<QuoteInput>({
     resolver: zodResolver(quoteSchema),
-    defaultValues: { service: defaultService ?? "", consent: false },
+    // /teklif-al artık her istekte sunucuda render edildiği için baslangic
+    // ilk render'da hazır; useEffect/reset ile sonradan doldurmaya gerek yok.
+    defaultValues: { ...baslangic, service: baslangic?.service ?? "", consent: false },
   });
 
   function addFiles(incoming: FileList | null) {
@@ -160,7 +175,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
           ...values,
           // Bot tuzakları
           website: honeypot.current?.value ?? "",
-          gecenSureMs: Date.now() - acilisZamani.current,
+          gecenSureMs: Date.now() - acilisZamani,
           ...(taslakId ? { taslakId } : {}),
           dosyalar,
         }),
@@ -198,7 +213,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
   function yeniTalep() {
     setRefKod(null);
     setServerError(null);
-    acilisZamani.current = Date.now();
+    setAcilisZamani(Date.now());
     setStatus("idle");
   }
 
@@ -232,7 +247,10 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      // handleSubmit(onSubmit) bilinçli olarak burada, olay anında kuruluyor.
+      // Render sırasında kurulsaydı React Compiler, onSubmit'in içindeki ref
+      // okumalarını render'da sanıp hata verirdi.
+      onSubmit={(olay) => handleSubmit(onSubmit)(olay)}
       noValidate
       className="rounded-2xl border border-ink-200 bg-white p-6 sm:p-8"
     >
@@ -279,7 +297,16 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
         </Field>
 
         <Field label="Hizmet" required error={errors.service?.message}>
-          <select className={inputClass(!!errors.service)} {...register("service")}>
+          {/*
+            defaultValue ayrıca veriliyor: react-hook-form değerleri ref
+            üzerinden hidrasyondan SONRA yazıyor, bu yüzden sunucu HTML'i boş
+            kalırdı. Hesaplayıcıdan gelen ziyaretçi formu bir an boş görmesin.
+          */}
+          <select
+            defaultValue={baslangic?.service ?? ""}
+            className={inputClass(!!errors.service)}
+            {...register("service")}
+          >
             <option value="">Hizmet seçin</option>
             {(["urun", "uretim"] as const).map((category) => (
               <optgroup key={category} label={categoryLabels[category].title}>
@@ -312,6 +339,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
             <input
               type="text"
               placeholder="Örn. 4 m cephe, 40 cm harf yüksekliği"
+              defaultValue={baslangic?.dimensions ?? ""}
               className={inputClass(!!errors.dimensions)}
               {...register("dimensions")}
             />
@@ -323,6 +351,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
             <textarea
               rows={5}
               placeholder="Yazı/logo içeriği, malzeme tercihiniz, ışıklı olup olmayacağı ve varsa teslim tarihi beklentinizi yazabilirsiniz."
+              defaultValue={baslangic?.message ?? ""}
               className={cn(inputClass(!!errors.message), "resize-y")}
               {...register("message")}
             />

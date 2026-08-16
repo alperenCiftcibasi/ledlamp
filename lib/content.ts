@@ -23,7 +23,7 @@ export const valueProps = [
   {
     icon: "truck",
     title: "Türkiye geneli montaj",
-    body: "İstanbul ve çevre illerde kendi ekibimizle, diğer illerde anlaşmalı montaj ekipleriyle kurulum yapıyoruz.",
+    body: "Türkiye'nin her iline kendi ekibimiz ya da anlaşmalı montaj ekiplerimizle kurulum yapıyoruz.",
   },
   {
     icon: "zap",
@@ -146,30 +146,11 @@ export const generalFaq = [
 ] as const;
 
 /** Hakkımızda sayfası — kilometre taşları. Gerçek tarihlerle güncellenecek. */
-export const milestones = [
-  {
-    year: "2010",
-    title: "Küçük bir atölyede başlangıç",
-    body: "Pleksi kesim ve tabela montajıyla İstanbul'da faaliyete başladık.",
-  },
-  {
-    year: "2014",
-    title: "CNC ve CO₂ lazer yatırımı",
-    body: "Kesim işlerini dışarıdan almayı bırakıp üretimi tamamen içeri aldık.",
-  },
-  {
-    year: "2018",
-    title: "Metal üretim hattı",
-    body: "Fiber lazer ve büküm hattıyla paslanmaz ve alüminyum harf üretimine geçtik.",
-  },
-  {
-    year: "2021",
-    title: "Lazer kaynak ve vakum pres",
-    body: "Görünen yüzeyde iz bırakmayan kaynak ve kabartmalı pano üretimi eklendi.",
-  },
-  {
-    year: "Bugün",
-    title: "Tek çatı altında tam üretim",
-    body: "Tasarımdan montaja kadar tüm süreci kendi ekibimizle yürütüyoruz.",
-  },
-] as const;
+/**
+ * Kilometre taşları — "Yolculuğumuz" bölümü.
+ *
+ * Temsilî yıllar kaldırıldı. Gerçek tarihler netleşince
+ * `{ year, title, body }` biçiminde eklenecek; dizi boşken
+ * hakkımızda sayfasındaki bölüm kendiliğinden gizlenir.
+ */
+export const milestones: { year: string; title: string; body: string }[] = [];

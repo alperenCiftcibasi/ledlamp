@@ -76,7 +76,11 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Kilometre taşları */}
+      {/*
+        Kilometre taşları — gerçek tarihler girilene kadar gizli.
+        lib/content.ts içindeki `milestones` dizisi doldurulunca geri gelir.
+      */}
+      {milestones.length > 0 && (
       <Section tone="muted">
         <SectionHeading
           eyebrow="Yolculuğumuz"
@@ -103,6 +107,7 @@ export default function AboutPage() {
           ))}
         </ol>
       </Section>
+      )}
 
       {/* Çalışma ilkeleri */}
       <Section tone="light">

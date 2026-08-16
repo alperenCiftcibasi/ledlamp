@@ -9,6 +9,11 @@ import { galleryItems } from "@/lib/gallery";
 export function WorkShowcase() {
   const featured = galleryItems.slice(0, 6);
 
+  // Gerçek iş fotoğrafları eklenene kadar bölüm gizli: başlığı ve "Tüm işleri
+  // gör" butonunu boş bir ızgarayla göstermek siteyi bozuk gösterirdi.
+  // lib/gallery.ts'e kayıt eklenince kendiliğinden geri gelir.
+  if (featured.length === 0) return null;
+
   return (
     <Section tone="muted">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">

@@ -6,11 +6,16 @@
 import type { Service } from "./services";
 import { formattedAddress, site } from "./site.config";
 
-const DAY_MAP: Record<string, string[]> = {
-  "Pazartesi – Cuma": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-  Cumartesi: ["Saturday"],
-  Pazar: ["Sunday"],
-};
+/** 7/24 çalışıldığı için haftanın yedi günü de kapsanıyor. */
+const TUM_GUNLER = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
 
 /** LocalBusiness — firma kimliği, tüm sayfalarda kök layout üzerinden basılır. */
 export function organizationJsonLd() {
@@ -35,14 +40,14 @@ export function organizationJsonLd() {
       addressCountry: site.contact.address.country,
     },
     areaServed: site.regions.map((region) => ({ "@type": "Place", name: region })),
-    openingHoursSpecification: site.hours
-      .filter((entry) => entry.opens && entry.closes)
-      .map((entry) => ({
+    openingHoursSpecification: [
+      {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: DAY_MAP[entry.days] ?? [],
-        opens: entry.opens,
-        closes: entry.closes,
-      })),
+        dayOfWeek: TUM_GUNLER,
+        opens: site.hours.opens,
+        closes: site.hours.closes,
+      },
+    ],
     sameAs: Object.values(site.social),
   };
 }

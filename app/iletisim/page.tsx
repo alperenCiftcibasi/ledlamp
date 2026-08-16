@@ -4,7 +4,8 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
-import { WhatsAppIcon, socialIcons } from "@/components/ui/icons";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { QuoteForm } from "@/components/QuoteForm";
 import { breadcrumbJsonLd, jsonLdProps } from "@/lib/jsonld";
 import { formattedAddress, site, whatsappLink } from "@/lib/site.config";
@@ -19,13 +20,6 @@ const breadcrumb = [
   { label: "Ana Sayfa", href: "/" },
   { label: "İletişim", href: "/iletisim" },
 ];
-
-const socialLabels: Record<keyof typeof socialIcons, string> = {
-  instagram: "Instagram",
-  facebook: "Facebook",
-  linkedin: "LinkedIn",
-  youtube: "YouTube",
-};
 
 export default function ContactPage() {
   return (
@@ -97,37 +91,19 @@ export default function ContactPage() {
               <Clock className="size-5 text-brand-600" aria-hidden="true" />
               Çalışma saatleri
             </h2>
-            <dl className="divide-y divide-ink-100 rounded-2xl border border-ink-200">
-              {site.hours.map((entry) => (
-                <div key={entry.days} className="flex items-center justify-between px-5 py-3.5">
-                  <dt className="text-ink-700">{entry.days}</dt>
-                  <dd className="font-medium text-ink-900">
-                    {entry.opens && entry.closes ? `${entry.opens} – ${entry.closes}` : "Kapalı"}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="rounded-2xl border border-ink-200 px-5 py-4">
+              <p className="font-display text-2xl font-semibold text-ink-950">
+                {site.hours.label}
+              </p>
+              <p className="mt-1 text-[0.95rem] leading-relaxed text-ink-600">
+                {site.hours.detail}
+              </p>
+            </div>
 
             <h2 className="mt-8 mb-4 font-display text-xl font-semibold text-ink-950">
               Sosyal medya
             </h2>
-            <div className="flex gap-2">
-              {(Object.keys(socialIcons) as (keyof typeof socialIcons)[]).map((key) => {
-                const Icon = socialIcons[key];
-                return (
-                  <a
-                    key={key}
-                    href={site.social[key]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={socialLabels[key]}
-                    className="flex size-11 items-center justify-center rounded-full border border-ink-200 text-ink-700 transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white"
-                  >
-                    <Icon className="size-5" />
-                  </a>
-                );
-              })}
-            </div>
+            <SocialLinks />
 
             <h2 className="mt-8 mb-3 font-display text-xl font-semibold text-ink-950">
               Hizmet bölgeleri

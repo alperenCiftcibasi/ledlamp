@@ -44,11 +44,16 @@ export const site = {
       "https://www.google.com/maps?q=151+Lyric+Ln,+Santa+Barbara,+CA+93110&output=embed",
   },
 
-  hours: [
-    { days: "Pazartesi – Cuma", opens: "08:30", closes: "18:30" },
-    { days: "Cumartesi", opens: "09:00", closes: "16:00" },
-    { days: "Pazar", opens: null, closes: null },
-  ],
+  /**
+   * Çalışma saatleri — 7/24 hizmet veriliyor.
+   * `opens`/`closes` yalnızca JSON-LD içindir; ekranda `label` gösterilir.
+   */
+  hours: {
+    label: "7/24 açık",
+    detail: "Hafta sonu ve resmî tatiller dahil",
+    opens: "00:00",
+    closes: "23:59",
+  },
 
   social: {
     instagram: "https://instagram.com/",
@@ -57,15 +62,13 @@ export const site = {
     youtube: "https://youtube.com/",
   },
 
-  /** Montaj ekibinin düzenli çalıştığı bölgeler — footer ve iletişim sayfasında. */
+  /**
+   * Hizmet verilen bölgeler — footer, iletişim sayfası ve JSON-LD areaServed.
+   * İl il listelemek yerine ülke düzeyinde belirtiliyor.
+   */
   regions: [
-    "İstanbul (Avrupa)",
-    "İstanbul (Anadolu)",
-    "Kocaeli",
-    "Tekirdağ",
-    "Bursa",
-    "Ankara",
-    "İzmir",
+    "Tüm Türkiye",
+    "ABD — Santa Barbara, Kaliforniya",
   ],
 
   /** Rakamlarla firma — ana sayfa güven şeridi. Gerçek verilerle güncellenecek. */

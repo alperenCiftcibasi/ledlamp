@@ -2,18 +2,11 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { Container } from "@/components/ui/Container";
-import { socialIcons } from "@/components/ui/icons";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { Logo } from "./Logo";
 import { footerNav } from "@/lib/nav";
 import { categoryLabels, servicesByCategory } from "@/lib/services";
 import { formattedAddress, site } from "@/lib/site.config";
-
-const socialLabels: Record<keyof typeof socialIcons, string> = {
-  instagram: "Instagram",
-  facebook: "Facebook",
-  linkedin: "LinkedIn",
-  youtube: "YouTube",
-};
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -26,25 +19,11 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Marka */}
           <div className="lg:col-span-4">
-            <Logo variant="light" className="h-10" />
+            <Logo variant="light" className="h-14 sm:h-16" />
             <p className="mt-5 max-w-sm leading-relaxed">{site.shortDescription}</p>
 
-            <div className="mt-6 flex gap-2">
-              {(Object.keys(socialIcons) as (keyof typeof socialIcons)[]).map((key) => {
-                const Icon = socialIcons[key];
-                return (
-                  <a
-                    key={key}
-                    href={site.social[key]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={socialLabels[key]}
-                    className="flex size-10 items-center justify-center rounded-full border border-white/10 text-ink-300 transition-colors hover:border-brand-500 hover:bg-brand-600 hover:text-white"
-                  >
-                    <Icon className="size-4.5" />
-                  </a>
-                );
-              })}
+            <div className="mt-6">
+              <SocialLinks tone="dark" />
             </div>
           </div>
 
@@ -118,9 +97,9 @@ export function Footer() {
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden="true" />
                 <span>
-                  {site.hours[0].days}
+                  {site.hours.label}
                   <br />
-                  {site.hours[0].opens} – {site.hours[0].closes}
+                  <span className="text-ink-400">{site.hours.detail}</span>
                 </span>
               </li>
             </ul>
